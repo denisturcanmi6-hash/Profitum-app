@@ -1,100 +1,165 @@
-# Profitum-app<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profitum Chisinau</title>
-    <!-- Подключаем Tailwind CSS для красивого дизайна -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Подключаем библиотеку Supabase -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- Подключаем Telegram WebApp API -->
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-</head>
-<body class="bg-gray-50 text-gray-800 antialiased min-h-screen flex flex-col">
+# Profitum
+ 
+Profitum — бот и мини-приложение Telegram для рынка услуг в Кишинёве и Молдове. Заказчик публикует задание, мастер откликается со своей ценой, заказчик выбирает мастера. Переписка идёт в боте, телефон скрыт, пока мастер не выбран.
 
-    <!-- Шапка приложения -->
-    <header class="bg-white shadow-sm px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center space-x-2">
-            <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold">💎</div>
-            <div>
-                <h1 class="font-bold text-sm leading-tight">PROFITUM</h1>
-                <p class="text-[10px] text-gray-500">CHISINAU (CLOUD)</p>
-            </div>
-        </div>
-        <div class="flex items-center space-x-2">
-            <span class="text-xs bg-gray-100 px-2 py-1 rounded">🇷🇺 RU</span>
-            <button class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg font-medium">+ Создать</button>
-        </div>
-    </header>
+Имя бота: **Profitum**. Имя пользователя, которое нужно задать в BotFather: **@Profitum_MD_bot**. Самого бота этот репозиторий не создаёт — токен получаете вы.
 
-    <!-- Основной контент -->
-    <main class="flex-1 p-4 max-w-lg mx-auto w-full">
-        <!-- Блок задач -->
-        <div id="tasks-container" class="space-y-3">
-            <div class="text-center py-10 text-gray-400 text-sm">Загрузка заданий...</div>
-        </div>
-    </main>
+## Что умеет
 
-    <!-- Скрипт подключения и логики -->
-    <script>
-        // --- НАСТРОЙКА SUPABASE ---
-        const SUPABASE_URL = "https://xudwyqmpucmqgjjpbgll.supabase.co";
-        const SUPABASE_ANON_KEY = "Sb_publishable_dxJStXW9jVQ4XUZE_J5Umw_jNr2Vw8h";
+- Мини-приложение открывается кнопкой меню и кнопкой в ответ на `/start`.
+- Категории: ремонт, уборка, сборка, IT и техника, красота, другие услуги.
+- Поиск, районы Кишинёва и регионы Молдовы.
+- Фото к заданию (до 4, JPEG/PNG/WebP, до 5 МБ, служебные метаданные снимка снимаются).
+- Желаемое время: как можно скорее, дата и время или интервал. Часовой пояс — Europe/Chisinau.
+- Профили заказчика, мастера или обеих ролей. Чужие контакты скрыты, пока владелец профиля сам их не откроет или пока заказчик не выберет мастера.
+- Отклик мастера с ценой, выбор одного мастера, статусы «открыто / в работе / завершено / отменено».
+- Оценка 1–5 после завершённой работы, один отзыв на задание и только от его заказчика.
+- Чат по заданию в приложении и ответ в Telegram на сообщение бота.
+- Уведомления мастерам о новых заданиях в их категориях и районах, заказчику — о новых откликах. Их можно выключить.
+- Портфолио мастера и значок «проверен», который ставит только администратор.
+- VIP за перевод на карту. Проверка ручная: бот не видит сам перевод.
+- Промокоды. Основной способ — пачка уникальных одноразовых кодов на 7 дней VIP (для подарков и розыгрышей, обычно 50 штук). Один свой код — запасной вариант.
+- Рассылка только тем, кто нажал `/start` в этом боте и не отписался. Чужие чаты недоступны.
+- Языки интерфейса и бота: RU, RO, EN, IT. Если язык Telegram — один из этих четырёх, он выбирается сам.
 
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+Депозит (предоплата и комиссия 5%) отложен. Реквизиты депозита — отдельная пустая настройка `DEPOSIT_PAYMENT_DETAILS`. Карта VIP туда не подставляется.
 
-        const tg = window.Telegram?.WebApp;
-        if (tg) { tg.expand(); }
+## Что нужно от владельца
 
-        let tasksList = [];
+1. Токен бота из BotFather для @Profitum_MD_bot (`BOT_TOKEN`).
+2. Числовой Telegram ID администратора (`ADMIN_TELEGRAM_IDS`). Его показывает команда `/id` после первого запуска.
+3. Публичный HTTPS-адрес мини-приложения (`MINI_APP_URL`) и хостинг.
+4. Карта VIP уже задана по умолчанию (4766 6427 6918 9767, Denis Turcan) и меняется переменными окружения, без правки кода. IBAN нет.
+5. Куда принимать депозиты — ещё не решено. Пока оставьте `DEPOSIT_PAYMENT_DETAILS` пустым.
 
-        // Функция рендеринга задач на экране
-        function renderTasks(tasks) {
-            const container = document.getElementById('tasks-container');
-            if (!tasks || tasks.length === 0) {
-                container.innerHTML = '<div class="text-center py-10 text-gray-400 text-sm">Нет активных заданий</div>';
-                return;
-            }
+## Требования
 
-            container.innerHTML = tasks.map(task => `
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
-                    <div class="flex justify-between items-start mb-2">
-                        <h3 class="font-semibold text-sm">${task.title}</h3>
-                        <span class="text-emerald-600 font-bold text-sm">${task.price} MDL</span>
-                    </div>
-                    <p class="text-xs text-gray-500 mb-2">${task.desc || ''}</p>
-                    <div class="flex justify-between items-center text-[11px] text-gray-400">
-                        <span>📍 ${task.district || 'Кишинев'}</span>
-                        <span>👤 ${task.client || 'Клиент'}</span>
-                    </div>
-                </div>
-            `).join('');
-        }
+Node.js 22 или новее.
 
-        // Безопасная загрузка задач из Supabase
-        async function fetchTasks() {
-            try {
-                const { data, error } = await supabaseClient
-                    .from('tasks')
-                    .select('*');
+## Локальный запуск
 
-                if (error) {
-                    console.error("Ошибка Supabase:", error);
-                    renderTasks([]);
-                    return;
-                }
+```bash
+cp .env.example .env
+npm install
+npm test
+npm run dev
+```
 
-                tasksList = data || [];
-                renderTasks(tasksList);
-            } catch (err) {
-                console.error("Сетевая ошибка:", err);
-                renderTasks([]);
-            }
-        }
+API слушает порт 4317, интерфейс в режиме разработки — http://127.0.0.1:4318 .
 
-        // Запуск загрузки при старте
-        fetchTasks();
-    </script>
-</body>
-</html>
+Без токена бот молчит в Telegram, но мини-приложение и API работают. Для просмотра в обычном браузере:
+
+```bash
+DEV_MODE=1 SEED_DEMO=1 ADMIN_TELEGRAM_IDS=1003 npm run dev
+```
+
+`DEV_MODE` пускает заголовок `X-Dev-User-Id`. В интерфейсе внизу можно переключиться на демо-пользователей 1001 (заказчик), 1002 (мастер) и 1003 (администратор). В продакшене этот режим выключен принудительно (`NODE_ENV=production`). Демо-код `WEEKFREE` даёт 7 дней VIP и нужен только для локальной проверки.
+
+Сборка одного процесса, который отдаёт и API, и интерфейс:
+
+```bash
+npm run build
+npm start
+```
+
+## Переменные окружения
+
+| Переменная | Зачем |
+| --- | --- |
+| `BOT_TOKEN` | Токен от BotFather. В код и в git его не класть. |
+| `ADMIN_TELEGRAM_IDS` | ID администраторов через запятую. Пока пусто, если ID неизвестен. |
+| `MINI_APP_URL` | Публичный HTTPS-адрес мини-приложения. |
+| `WEBHOOK_URL` | Если задан, бот работает вебхуком. Иначе — long polling. |
+| `WEBHOOK_SECRET` | Секрет вебхука Telegram. |
+| `PORT` | Порт HTTP, по умолчанию 4317. |
+| `DATABASE_PATH` | Файл SQLite. |
+| `UPLOAD_DIR` | Папка фотографий. |
+| `DEV_MODE` | `1` только для локального браузера. |
+| `SEED_DEMO` | `1` — демо-задания, пользователи и код WEEKFREE. |
+| `VIP_PRICE_MDL` | Цена VIP, по умолчанию 199. |
+| `VIP_DAYS` | Срок VIP после подтверждения, по умолчанию 30. |
+| `VIP_CARD_NUMBER` | Карта для VIP. По умолчанию `4766 6427 6918 9767`. |
+| `VIP_CARD_HOLDER` | Получатель VIP. По умолчанию `Denis Turcan`. |
+| `DEPOSIT_PAYMENT_DETAILS` | Реквизиты депозита. Оставить пустым. Не копировать сюда карту VIP. |
+| `BROADCAST_INTERVAL_MS` | Пауза между сообщениями рассылки, по умолчанию 50. |
+
+Файл `.env` в git не входит.
+
+## Промокоды на неделю VIP
+
+В админке вкладка промокодов открывается первой. Укажите количество (кнопки 10, 50 и 100, по умолчанию 50), при желании дату окончания, и нажмите «Сгенерировать». Каждый код:
+
+- уникальный;
+- даёт 7 дней VIP сразу, без оплаты;
+- одноразовый: второй человек получит отказ, повтор тем же человеком тоже не пройдёт.
+
+Коды можно скопировать или скачать текстом и CSV и раздать вручную. В списке видно, свободен код или уже использован, кем и когда. Код можно выключить.
+
+Человек вводит код в карточке на главном экране или командой `/promo КОД` в чате бота.
+
+Один произвольный код (свой текст, тоже 7 дней VIP, один раз) спрятан ниже как запасной вариант.
+
+## VIP
+
+Активный VIP (оплата или промокод) поднимает человека наверх. Это считает сервер, не браузер:
+
+- задания заказчиков с VIP идут первыми в списке;
+- отклики VIP-мастеров идут первыми в карточке задания;
+- в списке мастеров VIP-мастера тоже первые.
+
+На карточке есть значок VIP. Когда срок VIP кончается, человек возвращается в обычный порядок.
+
+Оплата — перевод на карту. В окне VIP есть номер, получатель и кнопка «Скопировать номер» (в буфер попадают цифры без пробелов). После перевода человек нажимает «Я оплатил» и может приложить скриншот.
+
+Бот сразу пишет администраторам из `ADMIN_TELEGRAM_IDS`: имя, @username, id, роль, срок, сумма и время (Кишинёв). Кнопки «Выдать VIP» и «Отклонить» проверяются на сервере: чужой Telegram ID их не нажмёт. Бот не видит банковский перевод и не пишет, что оплата проверена автоматически.
+
+Если `ADMIN_TELEGRAM_IDS` пуст, заявка сохраняется, но уведомление не уходит.
+
+## Рассылка
+
+Только пользователи, которые написали этому боту (есть `/start`), не отписались и не заблокировали его. Аудитории: все, только мастера, только заказчики, только VIP. Перед отправкой видно число получателей. «Тест себе» уходит лишь на ваш id, чужой chat id передать нельзя. Между сообщениями пауза, чтобы не упереться в лимит Telegram. Если человек заблокировал бота, он пропускается и попадает в счётчик. В каждом сообщении есть кнопка «Отписаться от новостей». Снова включить новости можно в настройках профиля или командой `/news on`.
+
+## Команды бота
+
+- `/start` — приветствие и кнопка приложения
+- `/app` — открыть Profitum
+- `/promo КОД` — промокод
+- `/notify on` и `/notify off` — уведомления о заданиях и откликах
+- `/news on` и `/news off` — новости и рассылки
+- `/lang` — язык RU / RO / EN / IT
+- `/id` — ваш Telegram ID
+- `/help` — список команд
+
+Ответ на сообщение бота о чате задания попадает в переписку по этому заданию.
+
+## BotFather и публикация
+
+1. В BotFather: `/newbot`.
+2. Имя: `Profitum`.
+3. Username: `Profitum_MD_bot`.
+4. Токен вписать в `BOT_TOKEN` на сервере, не в репозиторий.
+5. Поднять приложение по HTTPS (VPS, Node 22, обратный прокси с сертификатом). `MINI_APP_URL` должен совпадать с этим адресом.
+6. При старте процесс сам ставит кнопку меню «Profitum» и команды, если адрес начинается с `https://`.
+7. Узнать свой id командой `/id` и записать его в `ADMIN_TELEGRAM_IDS`, затем перезапустить процесс.
+8. Один процесс может держать long polling. Если экземпляр один и есть белый адрес, удобнее вебхук: `WEBHOOK_URL=https://ваш-домен/telegram/webhook` и `WEBHOOK_SECRET`.
+9. В BotFather для мини-приложения домен должен быть тем же HTTPS-адресом. Отдельный аккаунт Telegram создавать не нужно: бот создаёте вы в BotFather.
+
+Пример systemd: `WorkingDirectory` — каталог проекта, команда `npm start`, переменные из `.env`, `NODE_ENV=production`.
+
+Каталог `data/` хранит SQLite и фото. Его нужно сохранять при обновлении.
+
+## Проверки
+
+```bash
+npm test
+npm run typecheck
+```
+
+Тесты поднимают API на случайном порту и проверяют `/start`, создание и список заданий, подпись initData, промокоды, VIP, рассылку и приватность контактов. Секретов в тестах нет.
+
+## Безопасность
+
+- Запись в API требует подпись Telegram initData (HMAC, как в документации Mini App). Срок подписи — сутки.
+- Админские действия и кнопки в чате сверяют Telegram ID со списком на сервере. В интерфейсе ссылка «Админ» видна только администратору.
+- Текст пользователей показывается как текст, не как HTML.
+- `DEV_MODE` нельзя включить при `NODE_ENV=production`.
