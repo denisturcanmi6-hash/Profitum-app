@@ -70,13 +70,14 @@
         <!-- Категории -->
         <div class="space-y-1.5">
             <span id="lblCatTitle" class="text-[11px] font-semibold text-gray-600 block px-1">Популярные услуги в Кишиневе:</span>
-            <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-                <button onclick="filterByCategory('')" id="catAll" class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">Все</button>
-                <button onclick="filterByCategory('Ремонт')" id="catRepair" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">🧰 Ремонт</button>
-                <button onclick="filterByCategory('Уборка')" id="catClean" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">🧹 Уборка</button>
-                <button onclick="filterByCategory('Сборка')" id="catAssembly" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">🪑 Сборка</button>
-                <button onclick="filterByCategory('IT')" id="catIt" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">💻 IT и Техника</button>
-                <button onclick="filterByCategory('Красота')" id="catBeauty" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">💄 Красота</button>
+            <div id="categoryChips" class="flex flex-wrap gap-2 pb-1">
+                <button type="button" onclick="filterByCategory('')" id="catAll" class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">Все</button>
+                <button type="button" onclick="filterByCategory('Ремонт')" id="catRepair" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">🧰 Ремонт</button>
+                <button type="button" onclick="filterByCategory('Уборка')" id="catClean" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">🧹 Уборка</button>
+                <button type="button" onclick="filterByCategory('Сборка')" id="catAssembly" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">🪑 Сборка мебели</button>
+                <button type="button" onclick="filterByCategory('IT')" id="catIt" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">💻 IT и Техника</button>
+                <button type="button" onclick="filterByCategory('Красота')" id="catBeauty" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">💄 Красота</button>
+                <button type="button" onclick="filterByCategory('Услуги')" id="catOther" class="bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition">🛠️ Другие услуги</button>
             </div>
         </div>
 
@@ -91,12 +92,12 @@
                 <div class="relative">
                     <select id="chisinauFilter" onchange="onChisinauChange()" class="w-full bg-white/90 backdrop-blur-sm border border-gray-200 rounded-xl px-3 py-2.5 text-xs text-gray-700 focus:outline-none focus:border-emerald-500 shadow-sm appearance-none cursor-pointer">
                         <option value="" id="optAllChisinau">🏙️ Кишинев (Все)</option>
-                        <option value="Chisinau (Весь город)">Весь город</option>
-                        <option value="Centru">Центр (Centru)</option>
-                        <option value="Botanica">Ботаника (Botanica)</option>
-                        <option value="Buiucani">Буюканы (Buiucani)</option>
-                        <option value="Ciocana">Чокана (Ciocana)</option>
-                        <option value="Riscani">Рышкановка (Rîșcani)</option>
+                        <option value="Chisinau (Весь город)" data-i18n="distWhole">Весь город</option>
+                        <option value="Centru" data-i18n="distCentru">Центр (Centru)</option>
+                        <option value="Botanica" data-i18n="distBotanica">Ботаника (Botanica)</option>
+                        <option value="Buiucani" data-i18n="distBuiucani">Буюканы (Buiucani)</option>
+                        <option value="Ciocana" data-i18n="distCiocana">Чокана (Ciocana)</option>
+                        <option value="Riscani" data-i18n="distRiscani">Рышкановка (Rîșcani)</option>
                     </select>
                     <div class="absolute right-3 top-3 text-gray-400 pointer-events-none text-xs">▼</div>
                 </div>
@@ -104,17 +105,17 @@
                 <div class="relative">
                     <select id="moldovaFilter" onchange="onMoldovaChange()" class="w-full bg-white/90 backdrop-blur-sm border border-gray-200 rounded-xl px-3 py-2.5 text-xs text-gray-700 focus:outline-none focus:border-emerald-500 shadow-sm appearance-none cursor-pointer">
                         <option value="" id="optAllMoldova">🗺️ Молдова (Регионы)</option>
-                        <option value="Balti">Бельцы (Bălți)</option>
-                        <option value="Orhei">Орхей</option>
-                        <option value="Ungheni">Унгень</option>
-                        <option value="Cahul">Кагул</option>
-                        <option value="Soroca">Сорока</option>
-                        <option value="Hincesti">Хынчешты</option>
-                        <option value="Ialoveni">Яловены</option>
-                        <option value="Straseni">Страшены</option>
-                        <option value="Comrat">Комрат (Гагаузия)</option>
-                        <option value="Tiraspol">Тирасполь</option>
-                        <option value="Bender">Бендеры</option>
+                        <option value="Balti" data-i18n="distBalti">Бельцы (Bălți)</option>
+                        <option value="Orhei" data-i18n="distOrhei">Орхей</option>
+                        <option value="Ungheni" data-i18n="distUngheni">Унгень</option>
+                        <option value="Cahul" data-i18n="distCahul">Кагул</option>
+                        <option value="Soroca" data-i18n="distSoroca">Сорока</option>
+                        <option value="Hincesti" data-i18n="distHincesti">Хынчешты</option>
+                        <option value="Ialoveni" data-i18n="distIaloveni">Яловены</option>
+                        <option value="Straseni" data-i18n="distStraseni">Страшены</option>
+                        <option value="Comrat" data-i18n="distComrat">Комрат (Гагаузия)</option>
+                        <option value="Tiraspol" data-i18n="distTiraspol">Тирасполь</option>
+                        <option value="Bender" data-i18n="distBender">Бендеры</option>
                     </select>
                     <div class="absolute right-3 top-3 text-gray-400 pointer-events-none text-xs">▼</div>
                 </div>
@@ -130,9 +131,9 @@
             </div>
         </div>
 
-        <!-- Кнопка доступа к Админ-панели -->
-        <div class="pt-6 text-center">
-            <button onclick="openAdminModal()" class="text-[11px] text-gray-400 hover:text-emerald-600 transition font-medium">
+        <!-- Admin entry stays hidden until the signed-in Telegram user is listed in ADMIN_TELEGRAM_IDS. -->
+        <div id="adminEntry" class="pt-6 text-center hidden">
+            <button type="button" onclick="openAdminModal()" id="adminLink" class="text-[11px] text-gray-400 hover:text-emerald-600 transition font-medium">
                 🔐 Админ-панель (Выдать VIP)
             </button>
         </div>
@@ -162,21 +163,21 @@
     <div id="adminModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 space-y-4">
             <div class="flex justify-between items-center border-b border-gray-100 pb-3">
-                <h3 class="font-bold text-sm text-gray-900">👑 Панель Администратора</h3>
-                <button onclick="closeAdminModal()" class="text-gray-400 hover:text-gray-600 text-lg">✕</button>
+                <h3 id="adminTitle" class="font-bold text-sm text-gray-900">👑 Панель Администратора</h3>
+                <button type="button" onclick="closeAdminModal()" class="text-gray-400 hover:text-gray-600 text-lg">✕</button>
             </div>
-            <p class="text-xs text-gray-500 leading-relaxed">Введите ID задания, чтобы сделать его VIP (поднять в топ и выдать приоритет) или удалить.</p>
+            <p id="adminHelp" class="text-xs text-gray-500 leading-relaxed">Введите ID задания, чтобы сделать его VIP (поднять в топ и выдать приоритет) или удалить.</p>
             
             <div>
-                <label class="text-[11px] font-semibold text-gray-700 block mb-1">ID задания:</label>
+                <label id="adminIdLabel" class="text-[11px] font-semibold text-gray-700 block mb-1">ID задания:</label>
                 <input type="number" id="adminTaskId" placeholder="Напр: 5" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-emerald-500">
             </div>
 
             <div class="grid grid-cols-2 gap-2 pt-1">
-                <button onclick="makeTaskVipByAdmin()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs py-2.5 rounded-xl shadow-md transition">
+                <button type="button" onclick="makeTaskVipByAdmin()" id="adminVipBtn" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs py-2.5 rounded-xl shadow-md transition">
                     ⭐ Сделать VIP
                 </button>
-                <button onclick="deleteTaskByAdmin()" class="bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs py-2.5 rounded-xl shadow-md transition">
+                <button type="button" onclick="deleteTaskByAdmin()" id="adminDeleteBtn" class="bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs py-2.5 rounded-xl shadow-md transition">
                     🗑️ Удалить ID
                 </button>
             </div>
@@ -206,25 +207,25 @@
                         <label id="lblTaskSector" class="text-[11px] font-semibold text-gray-700 block mb-1">Район / Город</label>
                         <select id="taskSector" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-2 py-2 text-xs text-gray-800 focus:outline-none focus:border-emerald-500">
                             <optgroup label="🏙️ Кишинев" id="optGroupChisinau">
-                                <option value="Chisinau (Весь город)">Весь город</option>
-                                <option value="Centru">Центр (Centru)</option>
-                                <option value="Botanica">Ботаника (Botanica)</option>
-                                <option value="Buiucani">Буюканы (Buiucani)</option>
-                                <option value="Ciocana">Чокана (Ciocana)</option>
-                                <option value="Riscani">Рышкановка (Rîșcani)</option>
+                                <option value="Chisinau (Весь город)" data-i18n="distWhole">Весь город</option>
+                                <option value="Centru" data-i18n="distCentru">Центр (Centru)</option>
+                                <option value="Botanica" data-i18n="distBotanica">Ботаника (Botanica)</option>
+                                <option value="Buiucani" data-i18n="distBuiucani">Буюканы (Buiucani)</option>
+                                <option value="Ciocana" data-i18n="distCiocana">Чокана (Ciocana)</option>
+                                <option value="Riscani" data-i18n="distRiscani">Рышкановка (Rîșcani)</option>
                             </optgroup>
                             <optgroup label="📍 Регионы Молдовы" id="optGroupMoldova">
-                                <option value="Balti">Бельцы (Bălți)</option>
-                                <option value="Orhei">Орхей</option>
-                                <option value="Ungheni">Унгень</option>
-                                <option value="Cahul">Кагул</option>
-                                <option value="Soroca">Сорока</option>
-                                <option value="Hincesti">Хынчешты</option>
-                                <option value="Ialoveni">Яловены</option>
-                                <option value="Straseni">Страшены</option>
-                                <option value="Comrat">Комрат</option>
-                                <option value="Tiraspol">Тирасполь</option>
-                                <option value="Bender">Бендеры</option>
+                                <option value="Balti" data-i18n="distBalti">Бельцы (Bălți)</option>
+                                <option value="Orhei" data-i18n="distOrhei">Орхей</option>
+                                <option value="Ungheni" data-i18n="distUngheni">Унгень</option>
+                                <option value="Cahul" data-i18n="distCahul">Кагул</option>
+                                <option value="Soroca" data-i18n="distSoroca">Сорока</option>
+                                <option value="Hincesti" data-i18n="distHincesti">Хынчешты</option>
+                                <option value="Ialoveni" data-i18n="distIaloveni">Яловены</option>
+                                <option value="Straseni" data-i18n="distStraseni">Страшены</option>
+                                <option value="Comrat" data-i18n="distComrat">Комрат (Гагаузия)</option>
+                                <option value="Tiraspol" data-i18n="distTiraspol">Тирасполь</option>
+                                <option value="Bender" data-i18n="distBender">Бендеры</option>
                             </optgroup>
                         </select>
                     </div>
@@ -243,7 +244,7 @@
                         <option value="Сборка" id="optAssembly">🪑 Сборка мебели</option>
                         <option value="IT" id="optIt">💻 IT и Техника</option>
                         <option value="Красота" id="optBeauty">💄 Красота</option>
-                        <option value="Услуги" id="optOther">Другие услуги</option>
+                        <option value="Услуги" id="optOther">🛠️ Другие услуги</option>
                     </select>
                 </div>
 
@@ -277,8 +278,8 @@
                 <div id="contactDetails" class="font-bold text-sm text-gray-800 select-all font-mono">--</div>
             </div>
             <div class="space-y-2 pt-1">
-                <a id="directTgLink" href="#" target="_blank" class="w-full flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-xs py-3 rounded-xl shadow-md shadow-emerald-600/20 transition">
-                    <span>💬 Открыть Telegram</span>
+                <a id="directTgLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-xs py-3 rounded-xl shadow-md shadow-emerald-600/20 transition">
+                    <span id="contactOpenTg">💬 Открыть Telegram</span>
                 </a>
                 <button onclick="closeContactModal()" id="contactCloseBtn" class="w-full text-gray-500 hover:text-gray-700 font-medium text-xs py-2 transition">Закрыть</button>
             </div>
@@ -289,12 +290,23 @@
     <script>
         const SUPABASE_URL = "https://xudwyqmpucmqgjjpbgll.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1ZHd5cW1wdWNtcWdqanBiZ2xsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5NDQxNjEsImV4cCI6MjEwOTUyMDE2MX0.jikKhrQIIl7gboOV1yZzYmpflSrZZbH0Z8_ZzkjtLkA";
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // Numeric Telegram user ids that may see admin controls.
+        // This only hides the UI. Updates and deletes are still sent with the anon key,
+        // so they stay unsafe until supabase/rls.sql is applied in the Supabase project.
+        const ADMIN_TELEGRAM_IDS = [];
+
+        let supabaseClient = null;
+        if (typeof supabase !== 'undefined') {
+            supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
 
         const tg = window.Telegram?.WebApp;
         if (tg) { tg.expand(); }
 
         let allTasks = [];
+        let renderedTasks = [];
+        let tasksLoaded = false;
+        let tasksLoadError = false;
         let activeCategory = '';
         const languages = ['ru', 'ro', 'en', 'it'];
         let langIndex = 0;
@@ -334,9 +346,59 @@
                 optAssembly: "🪑 Сборка мебели",
                 optIt: "💻 IT и Техника",
                 optBeauty: "💄 Красота",
-                optOther: "Другие услуги",
+                optOther: "🛠️ Другие услуги",
                 optGroupChisinau: "🏙️ Кишинев",
-                optGroupMoldova: "📍 Регионы Молдовы"
+                optGroupMoldova: "📍 Регионы Молдовы",
+                loading: "Загрузка заданий...",
+                loadError: "Не удалось загрузить задания. База данных недоступна.",
+                noMatches: "Нет заданий по этому фильтру",
+                taskFallback: "Задание",
+                contactFallback: "Контакт не указан",
+                publishing: "Публикация...",
+                publishError: "Ошибка публикации: ",
+                genericError: "Ошибка: ",
+                actionDenied: "База данных не разрешила это изменение. Проверьте права доступа (RLS).",
+                enterTaskId: "Введите ID задания!",
+                vipOk: "Задание №{id} переведено в статус VIP.",
+                deleteConfirm: "Удалить задание ID {id}?",
+                deletedOk: "Задание удалено.",
+                deleteError: "Ошибка удаления: ",
+                vipPayAlert: "Оплата MIA / картой пока не подключена. Переведите 199 MDL по номеру выше.",
+                vipModalTitle: "Активация VIP статуса (199 MDL)",
+                vipModalSub: "Получите комиссию 5% при предоплате (гарантия сделки) и приоритет в заказах.",
+                vipMiaInstruction: "Переведите 199 MDL по номеру телефона:",
+                vipPayBtn: "⚡ Оплатить через MIA / Карту",
+                vipCloseBtn: "Закрыть",
+                adminLink: "🔐 Админ-панель (Выдать VIP)",
+                adminTitle: "👑 Панель Администратора",
+                adminHelp: "Введите ID задания, чтобы сделать его VIP (поднять в топ и выдать приоритет) или удалить.",
+                adminIdLabel: "ID задания:",
+                adminIdPlaceholder: "Напр: 5",
+                adminVipBtn: "⭐ Сделать VIP",
+                adminDeleteBtn: "🗑️ Удалить ID",
+                contactModalTitle: "Связаться с заказчиком",
+                contactModalSub: "Свяжитесь напрямую для обсуждения деталей заказа.",
+                contactModalLabel: "Контактные данные:",
+                contactOpenTg: "💬 Открыть Telegram",
+                contactCall: "📞 Позвонить",
+                contactCloseBtn: "Закрыть",
+                distWhole: "Весь город",
+                distCentru: "Центр (Centru)",
+                distBotanica: "Ботаника (Botanica)",
+                distBuiucani: "Буюканы (Buiucani)",
+                distCiocana: "Чокана (Ciocana)",
+                distRiscani: "Рышкановка (Rîșcani)",
+                distBalti: "Бельцы (Bălți)",
+                distOrhei: "Орхей",
+                distUngheni: "Унгень",
+                distCahul: "Кагул",
+                distSoroca: "Сорока",
+                distHincesti: "Хынчешты",
+                distIaloveni: "Яловены",
+                distStraseni: "Страшены",
+                distComrat: "Комрат (Гагаузия)",
+                distTiraspol: "Тирасполь",
+                distBender: "Бендеры"
             },
             ro: {
                 flag: "🇷🇴 RO ↕",
@@ -372,9 +434,59 @@
                 optAssembly: "🪑 Asamblare mobilier",
                 optIt: "💻 IT și Tehnică",
                 optBeauty: "💄 Frumusețe",
-                optOther: "Alte servicii",
+                optOther: "🛠️ Alte servicii",
                 optGroupChisinau: "🏙️ Chișinău",
-                optGroupMoldova: "📍 Regiunile Moldovei"
+                optGroupMoldova: "📍 Regiunile Moldovei",
+                loading: "Se încarcă sarcinile...",
+                loadError: "Sarcinile nu au putut fi încărcate. Baza de date nu este disponibilă.",
+                noMatches: "Nicio sarcină pentru acest filtru",
+                taskFallback: "Sarcină",
+                contactFallback: "Contact lipsă",
+                publishing: "Se publică...",
+                publishError: "Eroare la publicare: ",
+                genericError: "Eroare: ",
+                actionDenied: "Baza de date a refuzat modificarea. Verificați drepturile de acces (RLS).",
+                enterTaskId: "Introduceți ID-ul sarcinii!",
+                vipOk: "Sarcina nr. {id} a fost marcată VIP.",
+                deleteConfirm: "Ștergeți sarcina ID {id}?",
+                deletedOk: "Sarcina a fost ștearsă.",
+                deleteError: "Eroare la ștergere: ",
+                vipPayAlert: "Plata prin MIA / card nu este conectată încă. Transferă 199 MDL la numărul de mai sus.",
+                vipModalTitle: "Activare statut VIP (199 MDL)",
+                vipModalSub: "Primiți comision de 5% la avans (garanția tranzacției) și prioritate în comenzi.",
+                vipMiaInstruction: "Transferă 199 MDL la numărul de telefon:",
+                vipPayBtn: "⚡ Plătește prin MIA / Card",
+                vipCloseBtn: "Închide",
+                adminLink: "🔐 Panou de administrare (Acordă VIP)",
+                adminTitle: "👑 Panoul administratorului",
+                adminHelp: "Introduceți ID-ul sarcinii pentru a o marca VIP (o ridică în top) sau pentru a o șterge.",
+                adminIdLabel: "ID sarcină:",
+                adminIdPlaceholder: "Ex: 5",
+                adminVipBtn: "⭐ Fă VIP",
+                adminDeleteBtn: "🗑️ Șterge ID",
+                contactModalTitle: "Contactează clientul",
+                contactModalSub: "Scrieți direct pentru a discuta detaliile comenzii.",
+                contactModalLabel: "Date de contact:",
+                contactOpenTg: "💬 Deschide Telegram",
+                contactCall: "📞 Sună",
+                contactCloseBtn: "Închide",
+                distWhole: "Tot orașul",
+                distCentru: "Centru",
+                distBotanica: "Botanica",
+                distBuiucani: "Buiucani",
+                distCiocana: "Ciocana",
+                distRiscani: "Rîșcani",
+                distBalti: "Bălți",
+                distOrhei: "Orhei",
+                distUngheni: "Ungheni",
+                distCahul: "Cahul",
+                distSoroca: "Soroca",
+                distHincesti: "Hîncești",
+                distIaloveni: "Ialoveni",
+                distStraseni: "Strășeni",
+                distComrat: "Comrat (Găgăuzia)",
+                distTiraspol: "Tiraspol",
+                distBender: "Bender"
             },
             en: {
                 flag: "🇬🇧 EN ↕",
@@ -410,9 +522,59 @@
                 optAssembly: "🪑 Furniture Assembly",
                 optIt: "💻 IT & Tech",
                 optBeauty: "💄 Beauty",
-                optOther: "Other services",
+                optOther: "🛠️ Other services",
                 optGroupChisinau: "🏙️ Chisinau",
-                optGroupMoldova: "📍 Moldova Regions"
+                optGroupMoldova: "📍 Moldova Regions",
+                loading: "Loading tasks...",
+                loadError: "Could not load tasks. The database is unreachable.",
+                noMatches: "No tasks match this filter",
+                taskFallback: "Task",
+                contactFallback: "No contact provided",
+                publishing: "Publishing...",
+                publishError: "Could not publish: ",
+                genericError: "Error: ",
+                actionDenied: "The database rejected this change. Check row-level security.",
+                enterTaskId: "Enter a task ID.",
+                vipOk: "Task #{id} is now VIP.",
+                deleteConfirm: "Delete task ID {id}?",
+                deletedOk: "Task deleted.",
+                deleteError: "Could not delete: ",
+                vipPayAlert: "MIA / card payment is not connected yet. Transfer 199 MDL to the number above.",
+                vipModalTitle: "Activate VIP status (199 MDL)",
+                vipModalSub: "Get a 5% commission on prepayment (deal guarantee) and priority in orders.",
+                vipMiaInstruction: "Transfer 199 MDL to this phone number:",
+                vipPayBtn: "⚡ Pay via MIA / Card",
+                vipCloseBtn: "Close",
+                adminLink: "🔐 Admin panel (Grant VIP)",
+                adminTitle: "👑 Administrator panel",
+                adminHelp: "Enter a task ID to mark it VIP (pin it to the top) or to delete it.",
+                adminIdLabel: "Task ID:",
+                adminIdPlaceholder: "E.g.: 5",
+                adminVipBtn: "⭐ Make VIP",
+                adminDeleteBtn: "🗑️ Delete ID",
+                contactModalTitle: "Contact the client",
+                contactModalSub: "Get in touch directly to discuss the order.",
+                contactModalLabel: "Contact details:",
+                contactOpenTg: "💬 Open Telegram",
+                contactCall: "📞 Call",
+                contactCloseBtn: "Close",
+                distWhole: "Whole city",
+                distCentru: "Center (Centru)",
+                distBotanica: "Botanica",
+                distBuiucani: "Buiucani",
+                distCiocana: "Ciocana",
+                distRiscani: "Rîșcani",
+                distBalti: "Bălți",
+                distOrhei: "Orhei",
+                distUngheni: "Ungheni",
+                distCahul: "Cahul",
+                distSoroca: "Soroca",
+                distHincesti: "Hîncești",
+                distIaloveni: "Ialoveni",
+                distStraseni: "Strășeni",
+                distComrat: "Comrat (Gagauzia)",
+                distTiraspol: "Tiraspol",
+                distBender: "Bender"
             },
             it: {
                 flag: "🇮🇹 IT ↕",
@@ -436,7 +598,8 @@
                 taskTitlePlaceholder: "Es: Montare un armadio",
                 lblTaskPrice: "Compenso (MDL)",
                 lblTaskSector: "Quartiere / Città",
-                lblTaskContatto: "Contatto (Telegram @username / Telefono)",
+                lblTaskContact: "Contatto (Telegram @username / Telefono)",
+                taskContactPlaceholder: "@username o +373...",
                 lblTaskCategory: "Categoria",
                 lblTaskDesc: "Descrizione",
                 taskDescPlaceholder: "Dettagli del compito...",
@@ -447,9 +610,59 @@
                 optAssembly: "🪑 Montaggio mobili",
                 optIt: "💻 IT e Tecnologia",
                 optBeauty: "💄 Bellezza",
-                optOther: "Altri servizi",
+                optOther: "🛠️ Altri servizi",
                 optGroupChisinau: "🏙️ Chisinau",
-                optGroupMoldova: "📍 Regioni della Moldavia"
+                optGroupMoldova: "📍 Regioni della Moldavia",
+                loading: "Caricamento compiti...",
+                loadError: "Impossibile caricare i compiti. Il database non è raggiungibile.",
+                noMatches: "Nessun compito per questo filtro",
+                taskFallback: "Compito",
+                contactFallback: "Contatto mancante",
+                publishing: "Pubblicazione...",
+                publishError: "Errore di pubblicazione: ",
+                genericError: "Errore: ",
+                actionDenied: "Il database ha rifiutato la modifica. Controlla la row-level security.",
+                enterTaskId: "Inserisci l'ID del compito.",
+                vipOk: "Il compito n. {id} è ora VIP.",
+                deleteConfirm: "Eliminare il compito ID {id}?",
+                deletedOk: "Compito eliminato.",
+                deleteError: "Errore di eliminazione: ",
+                vipPayAlert: "Il pagamento MIA / carta non è ancora collegato. Trasferisci 199 MDL al numero sopra.",
+                vipModalTitle: "Attivazione stato VIP (199 MDL)",
+                vipModalSub: "Ottieni una commissione del 5% sull'anticipo (garanzia dell'affare) e priorità negli ordini.",
+                vipMiaInstruction: "Trasferisci 199 MDL a questo numero di telefono:",
+                vipPayBtn: "⚡ Paga con MIA / Carta",
+                vipCloseBtn: "Chiudi",
+                adminLink: "🔐 Pannello admin (Assegna VIP)",
+                adminTitle: "👑 Pannello amministratore",
+                adminHelp: "Inserisci l'ID del compito per contrassegnarlo come VIP (in cima all'elenco) o per eliminarlo.",
+                adminIdLabel: "ID compito:",
+                adminIdPlaceholder: "Es: 5",
+                adminVipBtn: "⭐ Rendi VIP",
+                adminDeleteBtn: "🗑️ Elimina ID",
+                contactModalTitle: "Contatta il cliente",
+                contactModalSub: "Scrivi direttamente per discutere i dettagli dell'ordine.",
+                contactModalLabel: "Dati di contatto:",
+                contactOpenTg: "💬 Apri Telegram",
+                contactCall: "📞 Chiama",
+                contactCloseBtn: "Chiudi",
+                distWhole: "Tutta la città",
+                distCentru: "Centro (Centru)",
+                distBotanica: "Botanica",
+                distBuiucani: "Buiucani",
+                distCiocana: "Ciocana",
+                distRiscani: "Rîșcani",
+                distBalti: "Bălți",
+                distOrhei: "Orhei",
+                distUngheni: "Ungheni",
+                distCahul: "Cahul",
+                distSoroca: "Soroca",
+                distHincesti: "Hîncești",
+                distIaloveni: "Ialoveni",
+                distStraseni: "Strășeni",
+                distComrat: "Comrat (Gagauzia)",
+                distTiraspol: "Tiraspol",
+                distBender: "Bender"
             }
         };
 
@@ -474,55 +687,183 @@
             } catch (e) {}
         }
 
+        const CHIP_IDLE = "bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition";
+        const CHIP_ACTIVE = "bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition";
+        const CATEGORY_BUTTONS = {
+            '': 'catAll',
+            'Ремонт': 'catRepair',
+            'Уборка': 'catClean',
+            'Сборка': 'catAssembly',
+            'IT': 'catIt',
+            'Красота': 'catBeauty',
+            'Услуги': 'catOther'
+        };
+        const CATEGORY_LABEL_KEYS = {
+            'Ремонт': 'optRepair',
+            'Уборка': 'optClean',
+            'Сборка': 'optAssembly',
+            'IT': 'optIt',
+            'Красота': 'optBeauty',
+            'Услуги': 'optOther'
+        };
+        const DISTRICT_LABEL_KEYS = {
+            'Chisinau (Весь город)': 'distWhole',
+            'Centru': 'distCentru',
+            'Botanica': 'distBotanica',
+            'Buiucani': 'distBuiucani',
+            'Ciocana': 'distCiocana',
+            'Riscani': 'distRiscani',
+            'Balti': 'distBalti',
+            'Orhei': 'distOrhei',
+            'Ungheni': 'distUngheni',
+            'Cahul': 'distCahul',
+            'Soroca': 'distSoroca',
+            'Hincesti': 'distHincesti',
+            'Ialoveni': 'distIaloveni',
+            'Straseni': 'distStraseni',
+            'Comrat': 'distComrat',
+            'Tiraspol': 'distTiraspol',
+            'Bender': 'distBender'
+        };
+        const CHISINAU_DISTRICTS = ['Chisinau (Весь город)', 'Centru', 'Botanica', 'Buiucani', 'Ciocana', 'Riscani'];
+
+        const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
+
+        function currentT() {
+            return translations[languages[langIndex]] || translations.ru;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (!el || value == null) return;
+            if (el.tagName === 'OPTGROUP') el.label = value;
+            else el.textContent = value;
+        }
+
+        function setPlaceholder(id, value) {
+            const el = document.getElementById(id);
+            if (!el || value == null) return;
+            el.placeholder = value;
+        }
+
+        function isAdminUser() {
+            if (!tgUser || tgUser.id == null) return false;
+            return ADMIN_TELEGRAM_IDS.map(String).includes(String(tgUser.id));
+        }
+
+        function syncAdminUi() {
+            const entry = document.getElementById('adminEntry');
+            if (entry) entry.classList.toggle('hidden', !isAdminUser());
+        }
+
+        function categoryLabel(value, t) {
+            const key = CATEGORY_LABEL_KEYS[value];
+            if (key && t[key]) return t[key];
+            return value || t.optOther;
+        }
+
+        function districtLabel(value, t) {
+            const key = DISTRICT_LABEL_KEYS[value];
+            if (key && t[key]) return t[key];
+            return value || '';
+        }
+
+        function applyLanguage() {
+            const lang = languages[langIndex];
+            const t = translations[lang];
+            document.documentElement.lang = lang;
+            try { localStorage.setItem('profitum_lang', lang); } catch (e) {}
+
+            setText('langBtn', t.flag);
+            setText('vipBadgeText', t.vipBadgeText);
+            setText('vipTitle', t.vipTitle);
+            setText('vipDesc', t.vipDesc);
+            setText('vipBtn', t.vipBtn);
+            setPlaceholder('searchInput', t.searchPlaceholder);
+            setText('optAllChisinau', t.optAllChisinau);
+            setText('optAllMoldova', t.optAllMoldova);
+            setText('lblCatTitle', t.lblCatTitle);
+            setText('catAll', t.catAll);
+            setText('catRepair', t.optRepair);
+            setText('catClean', t.optClean);
+            setText('catAssembly', t.optAssembly);
+            setText('catIt', t.optIt);
+            setText('catBeauty', t.optBeauty);
+            setText('catOther', t.optOther);
+            setText('createBtn', t.createBtn);
+            setText('loadingText', t.loading);
+
+            setText('modalTitleText', t.modalTitleText);
+            setText('lblTaskTitle', t.lblTaskTitle);
+            setPlaceholder('taskTitle', t.taskTitlePlaceholder);
+            setText('lblTaskPrice', t.lblTaskPrice);
+            setText('lblTaskSector', t.lblTaskSector);
+            setText('lblTaskContact', t.lblTaskContact);
+            setPlaceholder('taskContact', t.taskContactPlaceholder);
+            setText('lblTaskCategory', t.lblTaskCategory);
+            setText('lblTaskDesc', t.lblTaskDesc);
+            setPlaceholder('taskDesc', t.taskDescPlaceholder);
+            setText('lblTaskPrepay', t.lblTaskPrepay);
+            setText('submitBtn', t.submitBtn);
+            setText('optRepair', t.optRepair);
+            setText('optClean', t.optClean);
+            setText('optAssembly', t.optAssembly);
+            setText('optIt', t.optIt);
+            setText('optBeauty', t.optBeauty);
+            setText('optOther', t.optOther);
+            setText('optGroupChisinau', t.optGroupChisinau);
+            setText('optGroupMoldova', t.optGroupMoldova);
+
+            setText('vipModalTitle', t.vipModalTitle);
+            setText('vipModalSub', t.vipModalSub);
+            setText('vipMiaInstruction', t.vipMiaInstruction);
+            setText('vipPayBtn', t.vipPayBtn);
+            setText('vipCloseBtn', t.vipCloseBtn);
+
+            setText('adminLink', t.adminLink);
+            setText('adminTitle', t.adminTitle);
+            setText('adminHelp', t.adminHelp);
+            setText('adminIdLabel', t.adminIdLabel);
+            setPlaceholder('adminTaskId', t.adminIdPlaceholder);
+            setText('adminVipBtn', t.adminVipBtn);
+            setText('adminDeleteBtn', t.adminDeleteBtn);
+
+            setText('contactModalTitle', t.contactModalTitle);
+            setText('contactModalSub', t.contactModalSub);
+            setText('contactModalLabel', t.contactModalLabel);
+            setText('contactOpenTg', t.contactOpenTg);
+            setText('contactCloseBtn', t.contactCloseBtn);
+
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const value = t[el.getAttribute('data-i18n')];
+                if (value != null) el.textContent = value;
+            });
+
+            if (tasksLoaded) filterTasks();
+        }
+
         function cycleLanguage() {
             langIndex = (langIndex + 1) % languages.length;
-            const currentLang = languages[langIndex];
-            const t = translations[currentLang];
-
-            document.getElementById('langBtn').innerText = t.flag;
-            document.getElementById('vipBadgeText').innerText = t.vipBadgeText;
-            document.getElementById('vipTitle').innerText = t.vipTitle;
-            document.getElementById('vipDesc').innerText = t.vipDesc;
-            document.getElementById('vipBtn').innerText = t.vipBtn;
-            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-            document.getElementById('optAllChisinau').innerText = t.optAllChisinau;
-            document.getElementById('optAllMoldova').innerText = t.optAllMoldova;
-            document.getElementById('lblCatTitle').innerText = t.lblCatTitle;
-            document.getElementById('catAll').innerText = t.catAll;
-            document.getElementById('createBtn').innerText = t.createBtn;
-
-            document.getElementById('modalTitleText').innerText = t.modalTitleText;
-            document.getElementById('lblTaskTitle').innerText = t.lblTaskTitle;
-            document.getElementById('taskTitle').placeholder = t.taskTitlePlaceholder;
-            document.getElementById('lblTaskPrice').innerText = t.lblTaskPrice;
-            document.getElementById('lblTaskSector').innerText = t.lblTaskSector;
-            document.getElementById('lblTaskContact').innerText = t.lblTaskContact;
-            document.getElementById('taskContact').placeholder = t.taskContactPlaceholder;
-            document.getElementById('lblTaskCategory').innerText = t.lblTaskCategory;
-            document.getElementById('lblTaskDesc').innerText = t.lblTaskDesc;
-            document.getElementById('taskDesc').placeholder = t.taskDescPlaceholder;
-            document.getElementById('lblTaskPrepay').innerText = t.lblTaskPrepay;
-            document.getElementById('submitBtn').innerText = t.submitBtn;
-
-            document.getElementById('optRepair').innerText = t.optRepair;
-            document.getElementById('optClean').innerText = t.optClean;
-            document.getElementById('optAssembly').innerText = t.optAssembly;
-            document.getElementById('optIt').innerText = t.optIt;
-            document.getElementById('optBeauty').innerText = t.optBeauty;
-            document.getElementById('optOther').innerText = t.optOther;
-            document.getElementById('optGroupChisinau').label = t.optGroupChisinau;
-            document.getElementById('optGroupMoldova').label = t.optGroupMoldova;
-
-            renderTasks(allTasks);
+            applyLanguage();
         }
 
         function filterByCategory(category) {
             activeCategory = category;
-            ['catAll', 'catRepair', 'catClean', 'catAssembly', 'catIt', 'catBeauty'].forEach(id => {
-                document.getElementById(id).className = "bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition";
+            Object.values(CATEGORY_BUTTONS).forEach((id) => {
+                const button = document.getElementById(id);
+                if (button) button.className = CHIP_IDLE;
             });
-            const activeBtnId = category === '' ? 'catAll' : category === 'Ремонт' ? 'catRepair' : category === 'Уборка' ? 'catClean' : category === 'Сборка' ? 'catAssembly' : category === 'IT' ? 'catIt' : 'catBeauty';
-            document.getElementById(activeBtnId).className = "bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-xl font-medium whitespace-nowrap shadow-sm transition";
+            const activeBtn = document.getElementById(CATEGORY_BUTTONS[category] || 'catAll');
+            if (activeBtn) activeBtn.className = CHIP_ACTIVE;
             filterTasks();
         }
 
@@ -535,213 +876,295 @@
             filterTasks();
         }
 
-        // Функции модальных окон
-        function openVipModal() { 
-            document.getElementById('vipModal').classList.remove('hidden'); 
+        function openVipModal() {
+            document.getElementById('vipModal').classList.remove('hidden');
         }
-        function closeVipModal() { 
-            document.getElementById('vipModal').classList.add('hidden'); 
+        function closeVipModal() {
+            document.getElementById('vipModal').classList.add('hidden');
         }
-        
-        function openCreateModal() { 
-            document.getElementById('createModal').classList.remove('hidden'); 
+
+        function openCreateModal() {
+            document.getElementById('createModal').classList.remove('hidden');
             autofillTaskForm();
         }
-        function closeCreateModal() { 
-            document.getElementById('createModal').classList.add('hidden'); 
+        function closeCreateModal() {
+            document.getElementById('createModal').classList.add('hidden');
         }
 
-        function closeContactModal() { 
-            document.getElementById('contactModal').classList.add('hidden'); 
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.add('hidden');
         }
 
-        function openAdminModal() { 
-            document.getElementById('adminModal').classList.remove('hidden'); 
+        function openAdminModal() {
+            if (!isAdminUser()) return;
+            document.getElementById('adminModal').classList.remove('hidden');
         }
-        function closeAdminModal() { 
-            document.getElementById('adminModal').classList.add('hidden'); 
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
         }
 
         function openContactModal(contactInfo) {
-            const contactDiv = document.getElementById('contactDetails');
+            const t = currentT();
+            const contact = String(contactInfo || '').trim();
+            document.getElementById('contactDetails').textContent = contact || t.contactFallback;
             const tgLinkBtn = document.getElementById('directTgLink');
-            contactDiv.innerText = contactInfo || "Telegram Support";
-            if (contactInfo && contactInfo.startsWith('@')) {
-                tgLinkBtn.href = `https://t.me/${contactInfo.replace('@', '')}`;
+            const label = document.getElementById('contactOpenTg');
+            if (contact.startsWith('@') && contact.length > 1) {
+                tgLinkBtn.href = 'https://t.me/' + encodeURIComponent(contact.slice(1));
+                label.textContent = t.contactOpenTg;
                 tgLinkBtn.classList.remove('hidden');
-            } else if (contactInfo && contactInfo.startsWith('+')) {
-                tgLinkBtn.href = `tel:${contactInfo}`;
-                tgLinkBtn.classList.add('hidden');
+            } else if (contact.startsWith('+')) {
+                tgLinkBtn.href = 'tel:' + contact.replace(/[^\d+]/g, '');
+                label.textContent = t.contactCall;
+                tgLinkBtn.classList.remove('hidden');
             } else {
                 tgLinkBtn.classList.add('hidden');
             }
             document.getElementById('contactModal').classList.remove('hidden');
         }
 
+        function openContactModalByIndex(index) {
+            const task = renderedTasks[index];
+            if (!task) return;
+            openContactModal(task.contact || task.username || '');
+        }
+
         function confirmVipPayment() {
-            alert("Перенаправление на оплату MIA / Cards (199 MDL)...");
-            closeVipModal();
+            alert(currentT().vipPayAlert);
         }
 
         async function makeTaskVipByAdmin() {
+            if (!isAdminUser()) return;
+            const t = currentT();
             const taskId = document.getElementById('adminTaskId').value;
-            if (!taskId) { alert("Введите ID задания!"); return; }
+            if (!taskId) { alert(t.enterTaskId); return; }
+            if (!supabaseClient) { alert(t.loadError); return; }
 
             try {
-                const { error } = await supabaseClient
+                const { data, error } = await supabaseClient
                     .from('tasks')
                     .update({ is_vip: true })
-                    .eq('id', taskId);
+                    .eq('id', taskId)
+                    .select('id');
 
                 if (error) {
-                    alert("Ошибка: " + error.message);
+                    alert(t.genericError + error.message);
+                } else if (!data || data.length === 0) {
+                    alert(t.actionDenied);
                 } else {
-                    alert(`Задание №${taskId} успешно переведено в статус VIP!`);
+                    alert(t.vipOk.replace('{id}', String(taskId)));
                     closeAdminModal();
                     document.getElementById('adminTaskId').value = '';
                     fetchTasks();
                 }
             } catch (err) {
-                alert("Ошибка: " + err.message);
+                alert(t.genericError + (err && err.message ? err.message : err));
             }
         }
 
         async function deleteTaskById(taskId) {
-            if (!confirm(`Вы действительно хотите удалить задание ID ${taskId}?`)) return;
+            if (!isAdminUser()) return false;
+            const t = currentT();
+            if (!confirm(t.deleteConfirm.replace('{id}', String(taskId)))) return false;
+            if (!supabaseClient) { alert(t.loadError); return false; }
 
             try {
-                const { error } = await supabaseClient
+                const { data, error } = await supabaseClient
                     .from('tasks')
                     .delete()
-                    .eq('id', taskId);
+                    .eq('id', taskId)
+                    .select('id');
 
                 if (error) {
-                    alert("Ошибка удаления: " + error.message);
-                } else {
-                    alert("Задание успешно удалено!");
-                    fetchTasks();
+                    alert(t.deleteError + error.message);
+                    return false;
                 }
+                if (!data || data.length === 0) {
+                    alert(t.actionDenied);
+                    return false;
+                }
+                alert(t.deletedOk);
+                fetchTasks();
+                return true;
             } catch (err) {
-                alert("Ошибка: " + err.message);
+                alert(t.genericError + (err && err.message ? err.message : err));
+                return false;
             }
         }
 
         async function deleteTaskByAdmin() {
+            if (!isAdminUser()) return;
+            const t = currentT();
             const taskId = document.getElementById('adminTaskId').value;
-            if (!taskId) { alert("Введите ID задания!"); return; }
-            await deleteTaskById(taskId);
+            if (!taskId) { alert(t.enterTaskId); return; }
+            const removed = await deleteTaskById(taskId);
+            if (!removed) return;
             closeAdminModal();
             document.getElementById('adminTaskId').value = '';
         }
 
         function renderTasks(tasks) {
             const container = document.getElementById('tasks-container');
-            const currentLang = languages[langIndex];
-            const t = translations[currentLang];
+            const t = currentT();
+            const box = "text-center py-12 text-xs bg-white/90 backdrop-blur-sm rounded-2xl border border-gray-100 shadow-sm px-4";
 
-            if (!tasks || tasks.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-gray-400 text-xs bg-white/90 backdrop-blur-sm rounded-2xl border border-gray-100 shadow-sm">${t.noTasks}</div>`;
+            if (tasksLoadError) {
+                renderedTasks = [];
+                container.innerHTML = `<div class="${box} text-rose-600">${escapeHtml(t.loadError)}</div>`;
                 return;
             }
 
-            tasks.sort((a, b) => (b.is_vip === true) - (a.is_vip === true));
+            const list = Array.isArray(tasks) ? tasks.slice() : [];
+            if (list.length === 0) {
+                renderedTasks = [];
+                const message = allTasks.length > 0 ? t.noMatches : t.noTasks;
+                container.innerHTML = `<div class="${box} text-gray-400">${escapeHtml(message)}</div>`;
+                return;
+            }
 
-            container.innerHTML = tasks.map(task => {
-                const contact = task.contact || task.username || '@profitum_support';
+            list.sort((a, b) => (b.is_vip === true) - (a.is_vip === true));
+            renderedTasks = list;
+            const admin = isAdminUser();
+
+            container.innerHTML = list.map((task, index) => {
                 const hasPrepay = task.prepay || task.is_prepay;
-                const isVip = task.is_vip;
+                const isVip = task.is_vip === true;
+                const idNote = admin && task.id != null ? ` (ID: ${escapeHtml(task.id)})` : '';
+                const cornerId = admin && !isVip && !hasPrepay && task.id != null
+                    ? `<div class="absolute top-2 right-3 text-[10px] text-gray-300 font-mono">ID: ${escapeHtml(task.id)}</div>`
+                    : '';
+                const deleteBtn = admin ? `
+                        <button type="button" onclick="deleteTaskById(${Number(task.id)})" class="w-full bg-gray-100 hover:bg-rose-50 text-gray-600 hover:text-rose-600 active:scale-95 text-xs font-semibold py-2.5 rounded-xl border border-gray-200 transition">
+                            ${escapeHtml(t.deleteBtn)}
+                        </button>` : '';
 
                 return `
                 <div class="bg-white/95 backdrop-blur-sm border ${isVip ? 'border-amber-400 ring-2 ring-amber-400/20 shadow-md' : 'border-gray-100'} p-4 rounded-2xl shadow-sm hover:shadow-md transition space-y-3 relative overflow-hidden">
                     ${isVip ? `
                     <div class="absolute top-0 left-0 bg-amber-500 text-white text-[9px] font-bold px-3 py-0.5 rounded-br-xl shadow-sm">
-                        ${t.vipTaskBadge} (ID: ${task.id})
-                    </div>` : `
-                    <div class="absolute top-2 right-3 text-[10px] text-gray-300 font-mono">ID: ${task.id}</div>`}
+                        ${escapeHtml(t.vipTaskBadge)}${idNote}
+                    </div>` : cornerId}
 
                     ${hasPrepay && !isVip ? `
                     <div class="absolute top-0 right-0 bg-amber-500 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-bl-xl shadow-sm">
-                        ${t.prepayLabel}
+                        ${escapeHtml(t.prepayLabel)}
                     </div>` : ''}
-                    
-                    <div class="flex justify-between items-start pr-12 ${isVip ? 'pt-3' : ''}">
-                        <h3 class="font-bold text-sm text-gray-900 leading-snug">${task.title || 'Задание'}</h3>
-                        <span class="text-emerald-600 font-bold text-sm bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-100 whitespace-nowrap">${task.price || 0} MDL</span>
-                    </div>
-                    <p class="text-xs text-gray-600 leading-relaxed">${task.desc || task.description || ''}</p>
 
-                    <div class="flex justify-between items-center text-[11px] text-gray-500 pt-2 border-t border-gray-100">
-                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-md font-medium text-[10px]">📍 ${task.district || 'Centru'}</span>
-                        <span class="bg-gray-100 text-gray-600 px-2.5 py-0.5 rounded-lg font-medium text-[10px]">${task.category || 'Услуги'}</span>
+                    <div class="flex justify-between items-start ${isVip || cornerId || (hasPrepay && !isVip) ? 'pr-12 pt-3' : ''} gap-2">
+                        <h3 class="font-bold text-sm text-gray-900 leading-snug">${escapeHtml(task.title || t.taskFallback)}</h3>
+                        <span class="text-emerald-600 font-bold text-sm bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-100 whitespace-nowrap">${escapeHtml(task.price || 0)} MDL</span>
+                    </div>
+                    <p class="text-xs text-gray-600 leading-relaxed">${escapeHtml(task.desc || task.description || '')}</p>
+
+                    <div class="flex justify-between items-center text-[11px] text-gray-500 pt-2 border-t border-gray-100 gap-2">
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-md font-medium text-[10px]">📍 ${escapeHtml(districtLabel(task.district, t) || '—')}</span>
+                        <span class="bg-gray-100 text-gray-600 px-2.5 py-0.5 rounded-lg font-medium text-[10px]">${escapeHtml(categoryLabel(task.category, t))}</span>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button onclick="openContactModal('${contact}')" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold py-2.5 rounded-xl shadow-sm transition">
-                            💬 ${t.respondBtn}
+                    <div class="${admin ? 'grid grid-cols-2 gap-2 pt-1' : 'pt-1'}">
+                        <button type="button" onclick="openContactModalByIndex(${index})" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold py-2.5 rounded-xl shadow-sm transition">
+                            💬 ${escapeHtml(t.respondBtn)}
                         </button>
-                        <button onclick="deleteTaskById(${task.id})" class="w-full bg-gray-100 hover:bg-rose-50 text-gray-600 hover:text-rose-600 active:scale-95 text-xs font-semibold py-2.5 rounded-xl border border-gray-200 transition">
-                            ${t.deleteBtn}
-                        </button>
+                        ${deleteBtn}
                     </div>
-                </div>
-            `}).join('');
+                </div>`;
+            }).join('');
+        }
+
+        function taskMatchesLocation(task, chisinauVal, moldovaVal) {
+            const district = task.district || '';
+            if (chisinauVal) {
+                if (chisinauVal === "Chisinau (Весь город)") {
+                    return CHISINAU_DISTRICTS.some((name) => district.includes(name))
+                        || district.includes("Центр")
+                        || district.includes("Chisinau")
+                        || district.includes("Chișinău");
+                }
+                return district.includes(chisinauVal);
+            }
+            if (moldovaVal) return district.includes(moldovaVal);
+            return true;
         }
 
         function filterTasks() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             const chisinauVal = document.getElementById('chisinauFilter').value;
             const moldovaVal = document.getElementById('moldovaFilter').value;
+            const t = currentT();
 
-            const filtered = allTasks.filter(task => {
+            const filtered = allTasks.filter((task) => {
                 const titleText = (task.title || '').toLowerCase();
                 const descText = (task.desc || task.description || '').toLowerCase();
                 const catText = (task.category || '').toLowerCase();
-
-                const matchesQuery = titleText.includes(query) || descText.includes(query);
-                let matchesCategory = activeCategory ? catText.includes(activeCategory.toLowerCase()) : true;
-                let matchesLocation = true;
-
-                if (chisinauVal) {
-                    if (chisinauVal === "Chisinau (Весь город)") {
-                        matchesLocation = task.district && (task.district.includes("Chisinau") || task.district.includes("Центр") || task.district.includes("Centru") || task.district.includes("Botanica") || task.district.includes("Buiucani") || task.district.includes("Ciocana") || task.district.includes("Riscani"));
-                    } else {
-                        matchesLocation = task.district && task.district.includes(chisinauVal);
-                    }
-                } else if (moldovaVal) {
-                    matchesLocation = task.district && task.district.includes(moldovaVal);
-                }
-
-                return matchesQuery && matchesCategory && matchesLocation;
+                const labelText = categoryLabel(task.category, t).toLowerCase();
+                const districtText = districtLabel(task.district, t).toLowerCase();
+                const matchesQuery = !query || titleText.includes(query) || descText.includes(query) || catText.includes(query) || labelText.includes(query) || districtText.includes(query) || (task.district || '').toLowerCase().includes(query);
+                const matchesCategory = activeCategory ? catText.includes(activeCategory.toLowerCase()) : true;
+                return matchesQuery && matchesCategory && taskMatchesLocation(task, chisinauVal, moldovaVal);
             });
             renderTasks(filtered);
         }
 
         async function fetchTasks() {
+            if (!supabaseClient) {
+                tasksLoadError = true;
+                tasksLoaded = true;
+                allTasks = [];
+                renderTasks([]);
+                return;
+            }
+
             try {
-                const { data, error } = await supabaseClient
+                let { data, error } = await supabaseClient
                     .from('tasks')
                     .select('*')
                     .order('created_at', { ascending: false });
 
-                if (error) { allTasks = []; renderTasks([]); return; }
-                
-                if (allTasks.length > 0 && data.length > allTasks.length) {
+                if (error && /created_at/i.test(error.message || '')) {
+                    const retry = await supabaseClient.from('tasks').select('*');
+                    data = retry.data;
+                    error = retry.error;
+                }
+
+                if (error) {
+                    console.error('Supabase:', error.message || error);
+                    tasksLoadError = true;
+                    tasksLoaded = true;
+                    allTasks = [];
+                    renderTasks([]);
+                    return;
+                }
+
+                if (allTasks.length > 0 && data && data.length > allTasks.length) {
                     playNotificationSound();
                 }
 
+                tasksLoadError = false;
+                tasksLoaded = true;
                 allTasks = data || [];
-                renderTasks(allTasks);
-            } catch (err) { allTasks = []; renderTasks([]); }
+                filterTasks();
+            } catch (err) {
+                console.error('Network:', err && err.message ? err.message : err);
+                tasksLoadError = true;
+                tasksLoaded = true;
+                allTasks = [];
+                renderTasks([]);
+            }
         }
 
         async function handleCreateTask(e) {
             e.preventDefault();
+            const t = currentT();
             const btn = document.getElementById('submitBtn');
-            const originalText = btn.innerText;
-            btn.innerText = "Публикация...";
+            const originalText = btn.textContent;
+            btn.textContent = t.publishing;
             btn.disabled = true;
 
             try {
+                if (!supabaseClient) {
+                    alert(t.loadError);
+                    return;
+                }
                 const contactValue = document.getElementById('taskContact').value;
                 const newTask = {
                     title: document.getElementById('taskTitle').value,
@@ -756,39 +1179,34 @@
                 };
 
                 const { error } = await supabaseClient.from('tasks').insert([newTask]);
-                if (error) { 
-                    alert("Ошибка публикации: " + error.message); 
-                } else { 
-                    closeCreateModal(); 
-                    document.getElementById('createTaskForm').reset(); 
-                    fetchTasks(); 
+                if (error) {
+                    alert(t.publishError + error.message);
+                } else {
+                    closeCreateModal();
+                    document.getElementById('createTaskForm').reset();
+                    fetchTasks();
                 }
-            } catch (err) { 
-                alert("Ошибка: " + err.message); 
-            } finally { 
-                btn.innerText = originalText; 
-                btn.disabled = false; 
+            } catch (err) {
+                alert(t.genericError + (err && err.message ? err.message : err));
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
             }
         }
 
-        // Автозаполнение и регистрация пользователя из Telegram WebApp
-        const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+        async function registerGuest() {
+            if (!tgUser || !supabaseClient) return;
+            const { error } = await supabaseClient
+                .from('profiles')
+                .upsert([
+                    {
+                        telegram_id: tgUser.id,
+                        username: tgUser.username || '',
+                        first_name: tgUser.first_name || ''
+                    }
+                ], { onConflict: 'telegram_id' });
 
-        if (tgUser) {
-            async function registerGuest() {
-                const { error } = await supabaseClient
-                    .from('profiles')
-                    .upsert([
-                        {
-                            telegram_id: tgUser.id,
-                            username: tgUser.username || '',
-                            first_name: tgUser.first_name || 'Гость'
-                        }
-                    ], { onConflict: 'telegram_id' });
-
-                if (error) console.error('Ошибка сохранения профиля:', error);
-            }
-            registerGuest();
+            if (error) console.error('profile:', error.message || error);
         }
 
         async function autofillTaskForm() {
@@ -799,12 +1217,14 @@
                 contactInput.value = tgUser.username ? `@${tgUser.username}` : '';
             }
 
+            if (!supabaseClient) return;
+
             try {
                 const { data } = await supabaseClient
                     .from('profiles')
                     .select('phone')
                     .eq('telegram_id', tgUser.id)
-                    .single();
+                    .maybeSingle();
 
                 if (data && data.phone && contactInput && contactInput.value.includes('+373') === false) {
                     contactInput.value = data.phone;
@@ -812,7 +1232,15 @@
             } catch (e) {}
         }
 
-        // Запуск загрузки задач при старте
+        try {
+            const savedLang = localStorage.getItem('profitum_lang');
+            const savedIndex = languages.indexOf(savedLang);
+            if (savedIndex >= 0) langIndex = savedIndex;
+        } catch (e) {}
+
+        applyLanguage();
+        syncAdminUi();
+        registerGuest();
         fetchTasks();
     </script>
 </body>
